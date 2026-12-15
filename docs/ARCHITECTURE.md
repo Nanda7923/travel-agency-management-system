@@ -89,7 +89,7 @@ flowchart TD
 ```text
 com.tams
 ├── controller       # REST endpoints (@RestController)
-├── service          # Business logic interfaces/classes (@Service, @Transactional)
+├── service          # Business logic interfaces (and service.impl for @Service / @Transactional implementations)
 ├── repository       # Spring Data JPA repositories (JpaRepository)
 ├── entity           # JPA entities (@Entity) and domain enums
 ├── dto              # Request/Response DTOs grouped by domain (auth, user, destination, tourpackage, booking, payment, review, location, report)

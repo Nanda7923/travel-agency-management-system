@@ -104,7 +104,7 @@
 - [x] **Phase 3:** ER Diagram and Database Design (`docs/DATABASE_DESIGN.md` approved)
 - [x] **Phase 4:** API Design and Endpoint Documentation (`docs/API_SPEC.md` approved)
 - [x] **Phase 5:** Spring Boot Project Initialization & Git Setup
-- [ ] **Phase 6:** Database Configuration and JPA
+- [x] **Phase 6:** Database Configuration and JPA
 - [ ] **Phase 7:** Destination and Tour Package Modules
 - [ ] **Phase 8:** Authentication and Authorization
 - [ ] **Phase 9:** Booking Management

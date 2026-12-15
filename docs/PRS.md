@@ -103,7 +103,7 @@
 - [x] **Phase 2:** Use Case Diagram and System Architecture (`docs/ARCHITECTURE.md` approved)
 - [x] **Phase 3:** ER Diagram and Database Design (`docs/DATABASE_DESIGN.md` approved)
 - [x] **Phase 4:** API Design and Endpoint Documentation (`docs/API_SPEC.md` approved)
-- [ ] **Phase 5:** Spring Boot Project Initialization & Git Setup
+- [x] **Phase 5:** Spring Boot Project Initialization & Git Setup
 - [ ] **Phase 6:** Database Configuration and JPA
 - [ ] **Phase 7:** Destination and Tour Package Modules
 - [ ] **Phase 8:** Authentication and Authorization

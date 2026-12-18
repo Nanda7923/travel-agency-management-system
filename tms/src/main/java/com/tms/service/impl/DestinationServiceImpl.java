@@ -12,9 +12,9 @@ import com.tms.dto.destination.DestinationRequest;
 import com.tms.dto.destination.DestinationResponse;
 import com.tms.entity.Destination;
 import com.tms.exception.DuplicateResourceException;
-import com.tms.exception.ResourceNotFoundException;
 import com.tms.repository.DestinationRepository;
 import com.tms.service.DestinationService;
+import com.tms.util.LookupUtil;
 
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,11 +29,6 @@ public class DestinationServiceImpl implements DestinationService {
 	private String normalizeOptional(String value) {
 	    return (value == null || value.isBlank()) ? null : value.trim();
 	}
-	
-	private Destination findActiveOrThrow(Long id) {
-		return this.destinationRepository.findByIdAndActiveTrue(id)
-					.orElseThrow(() -> new ResourceNotFoundException("Destination not found with id: " + id));
-	}
 
 	@Override
 	@Transactional
@@ -42,16 +37,16 @@ public class DestinationServiceImpl implements DestinationService {
 		String region = normalizeOptional(request.region());
 		String country = request.country().trim();
 		String description = request.description().trim();
-		BigDecimal latitube = request.latitude();
-		BigDecimal longitube = request.longitude();
+		BigDecimal latitude = request.latitude();
+		BigDecimal longitude = request.longitude();
 		
 		boolean existingDestination = this.destinationRepository
 											.existsByNameIgnoreCaseAndCountryIgnoreCaseAndActiveTrue(name, country);
 		if(existingDestination) {
-			throw new DuplicateResourceException("This Destination already has");
+			throw new DuplicateResourceException("Destination already exists: " + name + " (" + country + ")");
 		}
 		
-		Destination destination = new Destination(name,region,country,description, latitube, longitube);
+		Destination destination = new Destination(name,region,country,description, latitude, longitude);
 		Destination savedDestination = this.destinationRepository.save(destination);
 
 		return DestinationResponse.from(savedDestination);
@@ -70,7 +65,8 @@ public class DestinationServiceImpl implements DestinationService {
 	@Override
 	@Transactional(readOnly=true)
 	public DestinationResponse getById(Long id) {
-		Destination destination = this.findActiveOrThrow(id);
+		
+		Destination destination = LookupUtil.findActiveOrThrow(id,destinationRepository::findByIdAndActiveTrue,"Destination");
 		
 		return DestinationResponse.from(destination);
 	}
@@ -78,7 +74,8 @@ public class DestinationServiceImpl implements DestinationService {
 	@Override
 	@Transactional
 	public DestinationResponse update(Long id, DestinationRequest request) {
-		Destination destination = this.findActiveOrThrow(id);
+		
+		Destination destination = LookupUtil.findActiveOrThrow(id,destinationRepository::findByIdAndActiveTrue,"Destination");
 		
 		String name = request.name().trim();
 		String region = normalizeOptional(request.region());
@@ -87,14 +84,14 @@ public class DestinationServiceImpl implements DestinationService {
 		BigDecimal latitude = request.latitude();
 		BigDecimal longitude = request.longitude();
 		
-		boolean nameChanged =!destination.getName().equalsIgnoreCase(name);
-		boolean countryChanged =!destination.getCountry().equalsIgnoreCase(country);
+		boolean nameChanged =destination.getName().equalsIgnoreCase(name);
+		boolean countryChanged =destination.getCountry().equalsIgnoreCase(country);
 		
-		if(nameChanged || countryChanged) {
+		if(!nameChanged || !countryChanged) {
 			boolean existingDestination = this.destinationRepository
-					.existsByNameIgnoreCaseAndCountryIgnoreCaseAndActiveTrueAndIdNot(name, country,id);
+											.existsByNameIgnoreCaseAndCountryIgnoreCaseAndActiveTrueAndIdNot(name, country,id);
 			if(existingDestination) {
-				throw new DuplicateResourceException("This Destination already has");
+				throw new DuplicateResourceException("Destination already exists: " + name + " (" + country + ")");
 			}
 		}
 		
@@ -113,7 +110,7 @@ public class DestinationServiceImpl implements DestinationService {
 	@Override
 	@Transactional
 	public void delete(Long id) {
-		Destination destination = this.findActiveOrThrow(id);
+		Destination destination = LookupUtil.findActiveOrThrow(id,destinationRepository::findByIdAndActiveTrue,"Destination");
 		
 		destination.softDelete();
 	}

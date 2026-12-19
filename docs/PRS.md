@@ -105,7 +105,7 @@
 - [x] **Phase 4:** API Design and Endpoint Documentation (`docs/API_SPEC.md` approved)
 - [x] **Phase 5:** Spring Boot Project Initialization & Git Setup
 - [x] **Phase 6:** Database Configuration and JPA
-- [ ] **Phase 7:** Destination and Tour Package Modules
+- [x] **Phase 7:** Destination and Tour Package Modules
 - [ ] **Phase 8:** Authentication and Authorization
 - [ ] **Phase 9:** Booking Management
 - [ ] **Phase 10:** Payment Records and Reviews

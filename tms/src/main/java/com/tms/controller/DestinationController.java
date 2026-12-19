@@ -33,14 +33,14 @@ public class DestinationController {
 	
 	@PostMapping
 	public ResponseEntity<DestinationResponse> create(@Valid @RequestBody DestinationRequest request){
-		DestinationResponse created = this.destinationService.create(request);
+		DestinationResponse createdDestination = this.destinationService.create(request);
 		URI location = ServletUriComponentsBuilder
                 .fromCurrentRequest()
                 .path("/{id}")
-                .buildAndExpand(created.id())
+                .buildAndExpand(createdDestination.id())
                 .toUri();
 
-        return ResponseEntity.created(location).body(created);
+        return ResponseEntity.created(location).body(createdDestination);
 	}
 	
 	@GetMapping
